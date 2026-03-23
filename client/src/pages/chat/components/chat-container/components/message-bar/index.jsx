@@ -71,6 +71,7 @@ const MessageBar = () => {
             if(file){
                 const formData = new FormData(); //formdata packages file properly to be sent through https
                 formData.append('file', file); //before sending the file u wanna show the uploading page
+                console.log(file);
                 setIsUploading(true);
                 setFileUploadProgress(0);
                 const response = await apiClient.post(UPLOAD_FILE_ROUTE, formData, {withCredentials:true, onUploadProgress:data => setFileUploadProgress(Math.round((100*data.loaded/data.total)))})
@@ -78,6 +79,7 @@ const MessageBar = () => {
                 if(response.status === 200 && response.data){
                     setIsUploading(false);
                     if(selectedChatType === 'contact'){
+                        console.log(response.data.filePath);
                         socket.emit('sendMessage',{
                             sender: userInfo.id,
                             content: undefined,

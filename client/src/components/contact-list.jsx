@@ -23,7 +23,7 @@ const ContactList = ({contacts, isChannel = false}) => {
                 <Avatar className="h-10 w-10">
                     {
                         
-                        contact.image ? <AvatarImage src={`${HOST}/${contact.image}`} alt = "profile" className="object-cover h-full bg-black"/> :
+                        contact.image ? <AvatarImage src={contact.image} alt = "profile" className="object-cover h-full bg-black"/> :
                         <div className={`
                         ${selectedChatData && selectedChatData._id === contact._id ? "bg-[#ffffff22] border-white/70 border":getColor(contact.color)}
                         uppercase h-10 w-10 text-lg border-[1px] flex items-center justify-center rounded-full`}>

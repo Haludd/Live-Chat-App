@@ -23,8 +23,7 @@ app.use(cors({
     credentials: true,
 }))
 
-app.use('/uploads/profile', express.static('uploads/profile')) //this is necessary because it makes ur uploads folder publicly accessible via url. 
-app.use('/uploads/files', express.static('uploads/files'))
+
 //uploads/profiles is what users use and express.static is the actual folder on ur server //called static because the profile images data dont really change it just stays there
 // getting cookies from the frontend
 app.use(cookieParser());

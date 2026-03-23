@@ -30,18 +30,11 @@ export const getMessages = async (request, response, next) => {
 export const uploadFile = async (request, response, next) => {
 
     try{
+        console.log(request.file)
         if(!request.file){
             return response.status(400).send('File is required')
         }
-        const date = Date.now();
-        let fileDir = `uploads/files/${date}`
-        let fileName = `${fileDir}/${request.file.originalname}`
-
-        mkdirSync(fileDir, {recursive:true}) //make sure folder edxist is not then put it, recursive prevents it from creating already existing folders //why not mkdir because mkdir is async and since this is only used when starting the thing u can just mkdirSync its a one off thing
-
-        renameSync(request.file.path, fileName);
-
-        return response.status(200).json({filePath:fileName});
+        return response.status(200).json({ filePath: request.file.path });
     }catch (error){
         console.log({error});
         return response.status(500).send("Internal Server Error");

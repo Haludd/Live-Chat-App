@@ -28,7 +28,7 @@ const Profile = () => {
         setSelectedColor(userInfo.color)
       }
       if(userInfo.image){
-        setImage(`${HOST}/${userInfo.image}`) //host is the serverlink then userInfo image gives the url of the path to the image
+        setImage(userInfo.image) //host is the serverlink then userInfo image gives the url of the path to the image
       } //the ability of frontend to get the image from files in the server is because express.static has allowed it
     }, [userInfo])
 

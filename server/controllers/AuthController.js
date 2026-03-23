@@ -4,6 +4,7 @@ import { compare } from "bcrypt";
 import User from "../models/UserModel.js";
 import jwt from "jsonwebtoken"
 import {renameSync, unlinkSync} from 'fs'
+import cloudinary from '../cloudinaryConfig.js';
 const maxAge = 3 * 24 * 60 * 60 * 1000; //This is just calculating the token's expiry time in milliseconds:
 // sign creates a token from ur data , email and userID is the data u wanna store inside the token, JWT_KEY is the encryption and expiry date
 // never store sensitive data in JWT Token because it is not really encrypted it is only signed
@@ -135,10 +136,8 @@ export const addProfileImage = async (request, response, next) => {
             return response.status(400).send("File is required")
         }
 
-        const date = Date.now();
-        let fileName = "uploads/profile/" + date + request.file.originalname;
-        renameSync(request.file.path, fileName); //change the original ugly name which is file path to the new one
-        const updatedUser = await User.findByIdAndUpdate(request.userId, {image: fileName}, {returnDocument: 'after', runValidators:true})
+
+        const updatedUser = await User.findByIdAndUpdate(request.userId, {image: request.file.path}, {returnDocument: 'after', runValidators:true})
 
         return response.status(200).json({
             image:updatedUser.image,
@@ -161,7 +160,8 @@ export const removeProfileImage = async (request, response, next) => {
         }
 
         if(user.image){
-            unlinkSync(user.image); //unlinksync deletes a file from the server
+            const publicId = user.image.split('/').slice(-2).join('/').split('.')[0];
+            await cloudinary.uploader.destroy(publicId);
         }
 
         user.image = null;

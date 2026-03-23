@@ -84,7 +84,7 @@ const MessageContainer = () => {
   const downloadFile = async (url) => {
     setIsDownloading(true);
     setFileDownloadProgress(0);
-    const response = await apiClient.get(`${HOST}/${url}`, {responseType:'blob', onDownloadProgress:(progressEvent) => {
+    const response = await apiClient.get(url, {responseType:'blob', onDownloadProgress:(progressEvent) => {
       const {loaded, total} = progressEvent;
       const percentCompleted = Math.round((loaded * 100) /total);
       setFileDownloadProgress(percentCompleted);
@@ -111,7 +111,7 @@ const MessageContainer = () => {
         {
           message.messageType === 'file' && <div className={`${message.sender !== selectedChatData._id ? "bg-[#8417ff]/5 text-[#8417ff]/90 border-[#8417ff]/50" : "bg-[#2a2b33]/5 text-white/80 border-[#ffffff]/20"} border inline-block p-2 rounded my-1 max-w-[50%] wrap-break-word`}>
             {checkIfImage(message.fileURL) ? <div className="cursor-pointer" onClick={() => {setShowImage(true); setImageURL(message.fileURL)}}>
-              <img src = {`${HOST}/${message.fileURL}`} height={400} width={400}/>
+              <img src = {message.fileURL} height={400} width={400}/>
             </div> : <div className="flex items-center justify-center gap-4 overflow-hidden"><span className="text-white/80 text-3xl bg-black/20 rounded-full p-3 ">
             <MdFolderZip />
               </span>
@@ -142,7 +142,7 @@ const MessageContainer = () => {
         {
           message.messageType === 'file' && <div className={`${message.sender._id === userInfo.id ? "bg-[#8417ff]/5 text-[#8417ff]/90 border-[#8417ff]/50" : "bg-[#2a2b33]/5 text-white/80 border-[#ffffff]/20"} border inline-block p-2 rounded my-1 max-w-[50%] wrap-break-word`}>
             {checkIfImage(message.fileURL) ? <div className="cursor-pointer" onClick={() => {setShowImage(true); setImageURL(message.fileURL)}}>
-              <img src = {`${HOST}/${message.fileURL}`} height={400} width={400}/>
+              <img src = {message.fileURL} height={400} width={400}/>
             </div> : <div className="flex items-center justify-center gap-4 overflow-hidden"><span className="text-white/80 text-3xl bg-black/20 rounded-full p-3 ">
             <MdFolderZip />
               </span>
@@ -160,7 +160,7 @@ const MessageContainer = () => {
           message.sender._id !== userInfo.id ? (<div className="flex items-center justify-start gap-3">
             <Avatar className="h-8 w-8 rounded-full overflow-hidden">
                         {
-                            message.sender.image && (<AvatarImage src={`${HOST}/${message.sender.image}`} alt = "profile" className="object-cover h-full bg-black"/>
+                            message.sender.image && (<AvatarImage src={message.sender.image} alt = "profile" className="object-cover h-full bg-black"/>
 
                             )}
 
@@ -187,7 +187,7 @@ const MessageContainer = () => {
       {
         showImage && <div className="fixed z-[1000] top-0 left-0 h-[100vh] w-[100vw] flex items-center justify-center backdrop-blur-lg flex-col">
           <div>
-            <img src = {`${HOST}/${imageURL}`} 
+            <img src = {imageURL} 
             className="h-[80vh] w-[80vw] bg-cover"
             />
           </div>

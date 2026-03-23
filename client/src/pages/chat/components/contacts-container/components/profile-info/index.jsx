@@ -29,7 +29,7 @@ const ProfileInfoComponent = () => {
         <Avatar className="h-12 w-12 rounded-full overflow-hidden">
               {/* got image? if yes then render the image else firstname then u split into array of individual chars and take the first letter else the info */}
               {
-                userInfo.image ? <AvatarImage src={`${HOST}/${userInfo.image}`} alt = "profile" className="object-cover h-full bg-black"/> :
+                userInfo.image ? <AvatarImage src={userInfo.image} alt = "profile" className="object-cover h-full bg-black"/> :
                 <div className={`uppercase h-12 w-12 text-lg border-[1px] flex items-center justify-center rounded-full ${getColor(userInfo.color)}`}>
                 {userInfo.firstName ? userInfo.firstName.split("").shift() : userInfo.email.split("").shift()}
                 </div>

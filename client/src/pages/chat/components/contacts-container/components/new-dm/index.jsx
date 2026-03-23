@@ -83,7 +83,7 @@ const NewDm = () => {
                                         <Avatar className="h-12 w-12 rounded-full overflow-hidden">
                                             {/* got image? if yes then render the image else firstname then u split into array of individual chars and take the first letter else the info */}
                                             {
-                                                contact.image ? <AvatarImage src={`${HOST}/${contact.image}`} alt = "profile" className="object-cover h-full bg-black"/> :
+                                                contact.image ? <AvatarImage src={contact.image} alt = "profile" className="object-cover h-full bg-black"/> :
                                                 <div className={`uppercase h-12 w-12 text-lg border-[1px] flex items-center justify-center rounded-full ${getColor(contact.color)}`}>
                                                 {contact.firstName ? contact.firstName.split("").shift() : contact.email.split("").shift()}
                                                 </div>
